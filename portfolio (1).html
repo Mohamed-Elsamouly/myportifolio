@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Elsamouly — eLearning Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+header{background:#fff;border-bottom:1px solid #e5e5e3;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+header h1{font-size:20px;font-weight:600;color:#1a1a1a}
+header p{font-size:13px;color:#888}
+.container{max-width:1100px;margin:0 auto;padding:2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
+.stat{background:#fff;border-radius:12px;padding:1rem 1.25rem;text-align:center;border:1px solid #e5e5e3}
+.stat-n{font-size:24px;font-weight:600}
+.stat-l{font-size:11px;color:#888;margin-top:3px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.controls input{flex:1;min-width:180px;font-size:13px;padding:0 14px;height:36px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#1a1a1a;outline:none}
+.controls input:focus{border-color:#7F77DD}
+.filter-btn{font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;transition:all .15s}
+.filter-btn:hover{background:#f5f5f3}
+.filter-btn.active{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.filter-btn.active-s{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.filter-btn.active-a{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.filter-btn.active-b{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.filter-btn.active-c{background:#F1EFE8;color:#444441;border-color:#B4B2A9}
+.count-bar{font-size:12px;color:#aaa;margin-bottom:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e5e5e3;border-radius:12px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#ccc;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.rank-tier{display:flex;align-items:center;gap:7px}
+.rank{font-size:11px;font-weight:500;color:#bbb;min-width:22px}
+.tier-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tier-S .tier-dot{background:#534AB7}
+.tier-A .tier-dot{background:#0F6E56}
+.tier-B .tier-dot{background:#854F0B}
+.tier-C .tier-dot{background:#5F5E5A}
+.tier-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px}
+.tier-S .tier-badge{background:#EEEDFE;color:#3C3489}
+.tier-A .tier-badge{background:#E1F5EE;color:#085041}
+.tier-B .tier-badge{background:#FAEEDA;color:#633806}
+.tier-C .tier-badge{background:#F1EFE8;color:#444441}
+.card-title{font-size:13px;font-weight:600;color:#1a1a1a;line-height:1.45}
+.card-old{font-size:11px;color:#bbb;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tag{font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid #e5e5e3;color:#666}
+.tag-tech{background:#EEEDFE;color:#534AB7;border-color:#AFA9EC}
+.tag-id{background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5}
+.tag-game{background:#FAEEDA;color:#854F0B;border-color:#EF9F27}
+.card-link{display:flex;align-items:center;gap:6px;font-size:12px;color:#185FA5;text-decoration:none;margin-top:auto;padding-top:8px;border-top:1px solid #f0f0ee}
+.card-link:hover{color:#0C447C}
+.card-link svg{flex-shrink:0}
+.card-link .ext{margin-left:auto;opacity:.4}
+.empty{text-align:center;padding:4rem 1rem;color:#bbb;font-size:14px;grid-column:1/-1}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.container{padding:1rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Mohamed Elsamouly — eLearning Portfolio</h1>
+    <p>31 projects · Articulate Storyline · Rise · JavaScript · Gamification</p>
+  </div>
+  <a href="https://www.linkedin.com/in/mohamed-elsamouly" target="_blank" style="font-size:13px;color:#185FA5;text-decoration:none;display:flex;align-items:center;gap:5px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#185FA5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    LinkedIn Profile
+  </a>
+</header>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat"><div class="stat-n" style="color:#3C3489">12</div><div class="stat-l">Tier S — Must-show</div></div>
+    <div class="stat"><div class="stat-n" style="color:#085041">10</div><div class="stat-l">Tier A — Strong</div></div>
+    <div class="stat"><div class="stat-n" style="color:#854F0B">5</div><div class="stat-l">Tier B — Solid</div></div>
+    <div class="stat"><div class="stat-n" style="color:#444441">4</div><div class="stat-l">Tier C — Supporting</div></div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search projects, tags..." oninput="render()">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All 31</button>
+    <button class="filter-btn" onclick="setFilter('S',this)">Tier S</button>
+    <button class="filter-btn" onclick="setFilter('A',this)">Tier A</button>
+    <button class="filter-btn" onclick="setFilter('B',this)">Tier B</button>
+    <button class="filter-btn" onclick="setFilter('C',this)">Tier C</button>
+  </div>
+
+  <div class="count-bar" id="count-bar">Showing 31 projects</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const projects = [
+  {rank:1,tier:"S",title:"Real-Time Google Sheets Data Integration in Articulate Storyline",old:"Dynamic Content Retrieval from Google Sheets",tags:[{l:"API integration",c:"tech"},{l:"JavaScript",c:"tech"},{l:"dynamic content",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_elearning-googlesheets-articulatestoryline-activity-7260233244321734656-Cu7n"},
+  {rank:2,tier:"S",title:"Multiplayer Kahoot-Style Quiz Game Built in Storyline (Fahoot)",old:"Fahoot, Multiplayer Game",tags:[{l:"multiplayer",c:"tech"},{l:"gamification",c:"game"},{l:"engagement",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_gamification-multiplayergame-articulatestoryline-activity-7284928546219659264-saf4"},
+  {rank:3,tier:"S",title:"AI-Powered Quiz Generator for eLearning Courses",old:"Quiz Generator",tags:[{l:"AI/LLM",c:"tech"},{l:"assessment design",c:"id"},{l:"automation",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_elearning-instructionaldesign-ai-activity-7459547391222910976-c_Lo"},
+  {rank:4,tier:"S",title:"Arabic Language Support Workaround for Articulate Rise",old:"Arabic Rise",tags:[{l:"RTL support",c:"tech"},{l:"localization",c:"id"},{l:"problem-solving",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_%D8%B1%D8%A7%D9%8A%D8%B2-%D9%84%D8%A7-%D8%AA%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D9%86%D9%86%D9%8A-%D9%88%D8%AC%D8%AF%D8%AA-activity-7324603972462235649-StkY"},
+  {rank:5,tier:"S",title:"Drag-and-Drop Puzzle Game",old:"Puzzle Game using drag n drop",tags:[{l:"gamification",c:"game"},{l:"JavaScript",c:"tech"},{l:"interactivity",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_elearningdevelopment-educationaltechnology-activity-7134486548703498240-16TD"},
+  {rank:6,tier:"S",title:"Ohm's Law Interactive Science Simulation",old:"Ohm's Law",tags:[{l:"simulation",c:"id"},{l:"STEM learning",c:"id"},{l:"interactive",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_while-exploring-interactive-science-simulations-activity-7410641618589962240-P5jG"},
+  {rank:7,tier:"S",title:"Dynamic Leaderboard",old:"Dynamic Leaderboard",tags:[{l:"gamification",c:"game"},{l:"JavaScript",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_leaderboard-elearningdevelopment-articulatestoryline-activity-7034919701658898432-5Iza"},
+  {rank:8,tier:"S",title:"X-Ray Interactive Anatomy Exploration Module",old:"X-Ray",tags:[{l:"medical eLearning",c:"id"},{l:"exploration",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_articulatestoryline-elearningdesign-instructionaldesign-activity-7414768302343847939-NqYU"},
+  {rank:9,tier:"S",title:"Priority Ranking Drag-and-Drop Decision Exercise",old:"Priority Game",tags:[{l:"decision-making",c:"id"},{l:"scenario design",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_articulatestoryline-elearningdevelopment-activity-7160746851539824642-7-nh"},
+  {rank:10,tier:"S",title:"Wordit — Word-Building Vocabulary Game",old:"Wordit",tags:[{l:"gamification",c:"game"},{l:"literacy",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_gamification-articulatestoryline-elearningdesign-activity-6871740233499590657-lizd"},
+  {rank:11,tier:"S",title:"Color Wheel",old:"Color Wheel",tags:[{l:"visual learning",c:"id"},{l:"interactive",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_about-a-month-ago-i-was-given-a-fascinating-activity-7300218912942546944-tdZF"},
+  {rank:12,tier:"S",title:"Long Vowel Race — Phonics Learning Game",old:"Long Vowel Race",tags:[{l:"K-12 / EdTech",c:"game"},{l:"phonics",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_longvowelrace-elearning-articulatestoryline-activity-7070362160287092736-ruwQ"},
+  {rank:13,tier:"S",title:"Freehand Drawing Pad Built in Articulate Storyline",old:"Drawing Pad",tags:[{l:"canvas/JS",c:"tech"},{l:"creative tools",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_a-few-days-ago-i-built-a-small-drawing-app-activity-7463946540878053376-G4rP"},
+  {rank:14,tier:"A",title:"Before-and-After Visual Comparison Interaction",old:"Before and After",tags:[{l:"visual design",c:"id"},{l:"scenario-based",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_its-an-incredible-feeling-to-see-something-activity-7354904415922716673-BWwS"},
+  {rank:15,tier:"A",title:"Animated Tab Navigation with Smooth Transitions",old:"Animated Tabs",tags:[{l:"CSS animation",c:"tech"},{l:"UX/navigation",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_ive-been-working-on-animated-tabs-where-activity-7304123398635294720-2b6k"},
+  {rank:16,tier:"A",title:"Interactive Animated Timeline for eLearning Sequences",old:"Animated Timeline",tags:[{l:"timeline",c:"id"},{l:"animation",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_while-working-on-a-project-i-faced-a-common-activity-7419803233843564544-uhEJ"},
+  {rank:17,tier:"A",title:"Shark Anatomy Interactive Labeled Diagram",old:"Shark Anatomy",tags:[{l:"labeled interactions",c:"id"},{l:"science content",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_elhchallenge-articulate-powerpoint-activity-6859126085964066816-kz4r"},
+  {rank:18,tier:"A",title:"Dynamic Progress Bar Tracking Learner Completion",old:"Dynamic Progress Bar",tags:[{l:"JavaScript",c:"tech"},{l:"learner feedback",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_dynamic-progress-bar-in-articulate-storyline-activity-7366509922596831234-kSGF"},
+  {rank:19,tier:"A",title:"Two-Player Competitive Learning Game in Storyline",old:"Two-player Game",tags:[{l:"gamification",c:"game"},{l:"competitive learning",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_education-gamedesign-edtech-activity-7258549459234512896-YEYd"},
+  {rank:20,tier:"A",title:"Real-Time Text Input",old:"Real-Time input value",tags:[{l:"JavaScript",c:"tech"},{l:"formative feedback",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_storyline-javascript-realtimeinput-activity-7248761330147487744-yHB2"},
+  {rank:21,tier:"A",title:"Custom Dropdown Menu Interaction",old:"Custom Drop Down Menu",tags:[{l:"JavaScript",c:"tech"},{l:"custom UI",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_%F0%9D%97%95%F0%9D%98%82%F0%9D%97%B6%F0%9D%97%B9%F0%9D%97%B1%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%97%AE-%F0%9D%97%96%F0%9D%98%82%F0%9D%98%80%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%BA-%F0%9D%97%97%F0%9D%97%BF%F0%9D%97%BC%F0%9D%97%BD-activity-7408437049248378880-G8-D"},
+  {rank:22,tier:"A",title:"Drag-and-Drop Card Sorting Activity",old:"Drag true or false cards",tags:[{l:"assessment",c:"id"},{l:"drag & drop",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_i-was-just-trying-out-an-unconventional-idea-activity-7408749282289233920-yCTb"},
+  {rank:23,tier:"B",title:"Flappy Bird–Style Game Developed in Articulate Storyline",old:"Flappy Bird",tags:[{l:"gamification",c:"game"},{l:"JS API",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_flappybird-articulateabrstoryline-javascript-activity-7026240715936403456-ZT3e"},
+  {rank:24,tier:"B",title:"Memory Card Matching Game for Knowledge Reinforcement",old:"Memory Card",tags:[{l:"gamification",c:"game"},{l:"retrieval practice",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_memorycard-gamification-elearningdesign-activity-6898727730087653376-jcUH"},
+  {rank:25,tier:"B",title:"Ping-Pong Mini Game Using Storyline JavaScript API",old:"Ping-Pong using JS api",tags:[{l:"JS API",c:"tech"},{l:"gamification",c:"game"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_spent-some-time-playing-around-in-articulate-activity-7413630842859720704-vfy4"},
+  {rank:26,tier:"B",title:"Flip Card Interaction for Vocabulary or Concept Review",old:"Flip Card",tags:[{l:"microlearning",c:"id"},{l:"CSS animation",c:"tech"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_%D9%84%D9%88-%D8%AD%D8%A7%D8%A8%D8%A8-%D8%AA%D8%B9%D8%B1%D9%81-%D8%A5%D8%B2%D8%A7%D9%8A-%D8%AA%D8%B9%D9%85%D9%84-flip-card-animation-activity-7108710841532710913-NP6u"},
+  {rank:27,tier:"B",title:"Multiple-Choice Interaction with Maximum Selection Limit (2 Choices)",old:"Limit multiple choice to 2 selections",tags:[{l:"JavaScript",c:"tech"},{l:"custom assessment",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_limit-multiple-choice-to-2-selections-i-activity-7326647739692249089-3fTu"},
+  {rank:28,tier:"C",title:"Animated Car on a Track — Motion & Trigger Showcase",old:"Car driving around the track",tags:[{l:"animation",c:"tech"},{l:"triggers/variables",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_today-i-decided-to-experiment-what-started-activity-7427399100029087746-vbSN"},
+  {rank:29,tier:"C",title:"Meteor Attack — Arcade-Style Gamification Prototype",old:"Meteor Attack",tags:[{l:"gamification",c:"game"},{l:"engagement",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_gamification-elearningdesign-interactivelearning-activity-6856914917501493248-6dQz"},
+  {rank:30,tier:"C",title:"Number Jigsaw Puzzle — Cognitive Engagement Activity",old:"Number Jigsaw",tags:[{l:"puzzle",c:"game"},{l:"numeracy",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_childhoodmemories-gamechallenge-justforfun-activity-7265060344383852544-qvhc"},
+  {rank:31,tier:"C",title:"Enter Key Suppression for Text Entry Questions in Storyline",old:"How to disable Enter key",tags:[{l:"JavaScript hack",c:"tech"},{l:"UX fix",c:"id"}],url:"https://www.linkedin.com/posts/mohamed-elsamouly_%F0%9D%90%87%F0%9D%90%A8%F0%9D%90%B0-%F0%9D%90%AD%F0%9D%90%A8-%F0%9D%90%9D%F0%9D%90%A2%F0%9D%90%AC%F0%9D%90%9A%F0%9D%90%9B%F0%9D%90%A5%F0%9D%90%9E-%F0%9D%90%84%F0%9D%90%A7%F0%9D%90%AD%F0%9D%90%9E%F0%9D%90%AB-%F0%9D%90%A4%F0%9D%90%9E%F0%9D%90%B2-activity-7251303568777891841-Cp-J"},
+];
+
+let activeTier = "all";
+
+function setFilter(tier, btn) {
+  activeTier = tier;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.className = "filter-btn";
+    if (b === btn) {
+      if (tier === "all") b.classList.add("active");
+      else b.classList.add("active-" + tier.toLowerCase());
+    }
+  });
+  render();
+}
+
+function tagClass(c) {
+  return c === "tech" ? "tag tag-tech" : c === "id" ? "tag tag-id" : "tag tag-game";
+}
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const filtered = projects.filter(p => {
+    const tierMatch = activeTier === "all" || p.tier === activeTier;
+    const textMatch = !q || p.title.toLowerCase().includes(q) || p.old.toLowerCase().includes(q) || p.tags.some(t => t.l.toLowerCase().includes(q));
+    return tierMatch && textMatch;
+  });
+
+  document.getElementById("count-bar").textContent = "Showing " + filtered.length + " of 31 projects";
+
+  const grid = document.getElementById("grid");
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No projects match your search.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="card tier-${p.tier}">
+      <div class="rank-tier">
+        <span class="rank">#${p.rank}</span>
+        <span class="tier-dot"></span>
+        <span class="tier-badge">Tier ${p.tier}</span>
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-old">Was: ${p.old}</div>
+      <div class="tags">${p.tags.map(t => `<span class="${tagClass(t.c)}">${t.l}</span>`).join("")}</div>
+      <a class="card-link" href="${p.url}" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#185FA5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        View on LinkedIn
+        <svg class="ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  `).join("");
+}
+
+render();
+</script>
+</body>
+</html>
